@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suraj Jheeta - Monte Carlo Integrator</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/Images/Favicons/calculator.png">
+
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #a7d1fa;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2 {
+            margin: 0;
+        }
+
+        a {
+            text-decoration: none;
+            color: rgb(255, 255, 255);
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: #b3b3b3;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(to left, #4375f3, #0c2d66);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header h2 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #d1e0ff;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #000000;
+            display: flex;
+            justify-content: center;
+            padding: 10px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        nav a {
+            margin: 0 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+        }
+
+        /* Main Content Section */
+        .about-container {
+            flex: 1;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 2rem;
+            color: #082f74;
+        }
+
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .about-content img {
+            max-width: 100%;
+            width: 500px;
+            height: 500px;
+            border-radius: 10px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .content a {
+            color: #000000;
+            font-size: 1.25rem;
+            text-align: center;
+        }
+
+        .content p {
+            font-size: 1.25rem;
+            text-align: center;
+        }
+
+        /* Footer Styles */
+        footer {
+            background: linear-gradient(to right, #3e73f8, #082f74);
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Suraj Jheeta: Monte Carlo Integrator</h1>
+    </header>
+
+    <!-- Navigation Links -->
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="../about_me.html">About Me</a>
+        <a href="../Competitive Programming/competitive_programming.html">Competitive Programming</a>
+        <a href="../Computer Science Projects/computer_science.html">Computer Science Projects</a>
+        <a href="../Mathematics Projects/mathematics.html">Mathematics Projects</a>
+        <a href="../Physics Projects/physics.html">Physics Projects</a>
+        <a href="../Arduino Projects/arduino.html">Arduino Projects</a>
+    </nav>
+
+    <!-- Projects -->
+    <div class="content">
+            <p> <b>
+                Project Description: This is a naive implementation of a Monte Carlo Integrator. In essence, this program estimates the value of definite integrals by randomly sampling points along the x-axis between the bounds of the definite integral, computing the corresponding y-values, taking an average, and using this to estimate the average value of the integrand. Therefore, by multiplying by the absolute difference of the integral bounds, we get an approximation of the definite integral (modelling the function as a rectangle)
+                </b>
+            </p>
+            <a href="https://github.com/suraj-jheeta/Monte-Carlo-Integrator">
+                <p>
+                <u>Click Here To View Code</u>
+                </p>
+            </a>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 suraj-jheeta.github.io. All rights reserved.</p>
+    </footer>
+    
+</body>
+</html>
