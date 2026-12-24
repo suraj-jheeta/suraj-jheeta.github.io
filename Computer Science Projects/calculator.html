@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Suraj Jheeta: Simple Calculator</title>
+        <link rel="icon" type="image/x-icon" href="/Images/Favicons/calculator.png">     
+        
+        <style>
+            body {
+                font-family: 'Arial', sans-serif;
+                margin: 0;
+                background-color: #d5e7f8;
+            }
+
+            header {
+                background: linear-gradient(to right, #3e73f8, #082f74);
+                padding: 10px;
+                color: #ffffff;
+                width: 100%;
+                text-align: center;
+            }
+
+            description {
+                font-weight: bold;
+                text-align: center;
+            }
+
+            footer {
+                background: linear-gradient(to right, #3e73f8, #082f74);
+                padding: 10px;
+                color: #ffffff;
+                width: 100%;
+                text-align: center;
+                margin-top: 5rem;
+            }
+
+            .calculator {
+                width: 510px;
+                margin-left: auto;
+                margin-right: auto;
+                margin-bottom: auto;
+                margin-top: 5rem;
+                border: 5px solid #000000;
+                background-color: #000000;
+            }
+
+            .inputContainer {
+                display: flex;
+                justify-content: center;
+                width: 510px;
+                display: flex;
+                flex-wrap: wrap;
+                border-bottom: 5px solid #000000;
+            }
+
+            .inputButton {
+                width: 127.5px;
+                height: 50px;
+                border: 2px solid #000000;
+            }
+
+        </style>
+    </head>
+
+    <body>
+        <header>
+            <h1>Suraj Jheeta: Simple Calculator</h1>
+        </header>
+        <description>
+            <p>Below is a simple calculator that supports the basic arithmetic operations with two numerical arguments. There are plans to extend this project to achieve graphing calculator functionality. Currently, the project uses HTML, CSS, and JavaScript.</p>
+        </description>
+        <div class="calculator">
+            <canvas id="calculatorDisplay" width="500" height="100" style="border:5px solid #000000; background-color: #aaa6a2;"></canvas>
+            <div class="inputContainer">
+                <button class="inputButton" id="1">1</button>
+                <button class="inputButton" id="2">2</button>
+                <button class="inputButton" id="3">3</button>
+                <button class="inputButton" id="clear">CLEAR</button>
+                <button class="inputButton" id="4">4</button>
+                <button class="inputButton" id="5">5</button>
+                <button class="inputButton" id="6">6</button>
+                <button class="inputButton" id="multiply">&times;</button>
+                <button class="inputButton" id="7">7</button>
+                <button class="inputButton" id="8">8</button>
+                <button class="inputButton" id="9">9</button>
+                <button class="inputButton" id="divide">&divide;</button>
+                <button class="inputButton" id="0">0</button>
+                <button class="inputButton" id="plus">&plus;</button>
+                <button class="inputButton" id="minus">&minus;</button>
+                <button class="inputButton" id="evaluate">&equals;</button>
+            </div>
+        </div>
+        <footer>
+            <p>&copy; 2026 suraj-jheeta.github.io. All rights reserved.</p>
+        </footer>
+
+        <script>
+            
+            const canvas = document.getElementById("calculatorDisplay");
+            const ctx = canvas.getContext("2d");
+
+            ctx.font = "bold 30px Arial";
+            ctx.fillStyle = "black";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+
+            const one = document.getElementById("1");
+            const two = document.getElementById("2");
+            const three = document.getElementById("3");
+            const four = document.getElementById("4");
+            const five = document.getElementById("5");
+            const six = document.getElementById("6");
+            const seven = document.getElementById("7");
+            const eight = document.getElementById("8");
+            const nine = document.getElementById("9");
+            const zero = document.getElementById("0");
+            const plus = document.getElementById("plus");
+            const minus = document.getElementById("minus");
+            const multiply = document.getElementById("multiply");
+            const divide = document.getElementById("divide");
+            const evaluate = document.getElementById("evaluate");
+            const clear = document.getElementById("clear");
+
+            let currentNumber = 0;
+            let tempNumber = 0;
+            let currentOperation = "";
+            
+            function resetFrame() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+            
+            function display(value) {
+                resetFrame();
+                ctx.fillText(value, canvas.width/2, canvas.height/2)
+            }
+
+            function updateNumber(digit) {
+                currentNumber *= 10;
+                currentNumber += digit;
+                display(currentNumber);
+            }
+
+            function performOperation(operation) {
+                currentOperation = operation;
+                tempNumber = currentNumber;
+                currentNumber = 0;
+                resetFrame();
+            }
+
+            function clearCalculator() {
+                currentNumber = 0;
+                tempNumber = 0;
+                currentOperation = "";
+                display("CLEARED");
+                setTimeout(() => display(0), 1000);
+            }
+
+            function evaluateExpression() {
+                switch (currentOperation) {
+                    case "+":
+                        currentNumber += tempNumber;
+                        tempNumber = 0;
+                        display(currentNumber);
+                        break;
+                    case "-":
+                        currentNumber = tempNumber - currentNumber;
+                        tempNumber = 0;
+                        display(currentNumber);
+                        break;
+                    case "x":
+                        currentNumber *= tempNumber;
+                        tempNumber = 0;
+                        display(currentNumber);
+                        break;
+                    case "/":
+                        if (currentNumber == 0) {
+                            display("Error - Division By Zero");
+                            setTimeout(clearCalculator, 1000);
+                        } else {
+                           currentNumber = tempNumber / currentNumber;
+                           tempNumber = 0;
+                           display(currentNumber); 
+                        }
+                        break;
+                    default:
+                        display(currentNumber);
+                }
+            }
+
+            one.addEventListener("click", () => updateNumber(1));
+            two.addEventListener("click", () => updateNumber(2));
+            three.addEventListener("click", () => updateNumber(3));
+            four.addEventListener("click", () => updateNumber(4));
+            five.addEventListener("click", () => updateNumber(5));
+            six.addEventListener("click", () => updateNumber(6));
+            seven.addEventListener("click", () => updateNumber(7));
+            eight.addEventListener("click", () => updateNumber(8));
+            nine.addEventListener("click", () => updateNumber(9));
+            zero.addEventListener("click", () => updateNumber(0));
+
+            plus.addEventListener("click", () => performOperation("+"));
+            minus.addEventListener("click", () => performOperation("-"));
+            multiply.addEventListener("click", () => performOperation("x"));
+            divide.addEventListener("click", () => performOperation("/"));
+
+            evaluate.addEventListener("click", evaluateExpression);
+            clear.addEventListener("click", clearCalculator);
+
+            display(0);
+
+        </script>
+
+    </body>
+</html>
